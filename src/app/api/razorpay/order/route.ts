@@ -1,13 +1,50 @@
 import { NextResponse } from "next/server";
-import { getProduct } from "@/content/catalog";
+import {
+  MAX_QTY_PER_ITEM,
+  computeTotals,
+  findProduct,
+  getProduct,
+  type OrderLine,
+  type ProductId,
+} from "@/content/catalog";
 
 export async function POST(req: Request) {
   try {
-    const body = (await req.json()) as { productId?: string };
-    const product = getProduct(body.productId);
-    const productId = product.id;
+    const body = (await req.json()) as {
+      productId?: string;
+      items?: { productId?: string; qty?: number }[];
+    };
+
+    let lines: OrderLine[] = [];
+
+    if (Array.isArray(body.items) && body.items.length > 0) {
+      for (const raw of body.items) {
+        const product = findProduct(raw.productId);
+        const qty = Math.floor(Number(raw.qty));
+        if (product && qty > 0) {
+          lines.push({
+            productId: product.id as ProductId,
+            qty: Math.min(qty, MAX_QTY_PER_ITEM),
+          });
+        }
+      }
+    } else if (body.productId) {
+      const product = getProduct(body.productId);
+      lines = [{ productId: product.id, qty: 1 }];
+    }
+
+    if (lines.length === 0) {
+      return NextResponse.json(
+        { error: "Your bag is empty." },
+        { status: 400 }
+      );
+    }
+
     // Server-authoritative amount in paise — never trust a client-sent price.
-    const amount = (product.price + product.shipping) * 100;
+    const totals = computeTotals(lines);
+    const amount = totals.total * 100;
+    const receiptLabel =
+      lines.length === 1 ? lines[0].productId : `bag_${lines.length}`;
 
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
@@ -23,7 +60,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           amount,
           currency: "INR",
-          receipt: `gf_${productId}_${Date.now()}`,
+          receipt: `gf_${receiptLabel}_${Date.now()}`,
         }),
       });
 
@@ -53,7 +90,7 @@ export async function POST(req: Request) {
     });
   } catch {
     return NextResponse.json(
-      { error: "Unable to create evidence sign-out order." },
+      { error: "Unable to create order." },
       { status: 500 }
     );
   }
