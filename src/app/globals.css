@@ -1,13 +1,26 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   GREYFILES design system — Dark (Obsidian) & Light (Warm Ivory)
-   Obsidian #141414 · Charcoal #292929 · Ivory #E9E4DA
-   Burgundy #641E2B (emphasis only) · Silver #A5A5A5
------------------------------------------------------------------- */
+@theme inline {
+  --color-ink: #0d0c0a;
+  --color-ink-2: #15130f;
+  --color-bone: #e6e0d2;
+  --color-muted: #8b8577;
+  --color-faint: #57534a;
+  --color-line: rgba(230, 224, 210, 0.12);
+  --color-paper: #e9e2d0;
+  --color-paper-2: #dcd3bd;
+  --color-pen: #1c1a16;
+  --color-ox: #9b3426;
+  --color-steel: #8fa1b5;
+  --color-lamp: #d99a3e;
+  --color-uv: #b9a6ff;
+  --font-ui: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+}
 
-:root,
-[data-theme="dark"] {
+:root {
   color-scheme: dark;
   --header-h: 72px;
 
@@ -358,4 +371,35 @@ details[open] .disclosure-icon {
   .group:hover .img-hover img {
     transform: none;
   }
+}
+
+/* Intelligence Archive light & dark theme variables */
+.archive-theme-dark {
+  --arch-bg: #111214;
+  --arch-surface: #17181c;
+  --arch-surface-2: #141518;
+  --arch-surface-3: #202227;
+  --arch-surface-hover: #2a2d34;
+  --arch-nav: rgba(19, 20, 23, 0.94);
+  --arch-border: rgba(255, 255, 255, 0.09);
+  --arch-border-strong: rgba(255, 255, 255, 0.16);
+  --arch-text: #f3f4f6;
+  --arch-text-muted: #9ca0a6;
+  --arch-text-subtle: #7d8189;
+  --arch-stage: radial-gradient(circle at 50% 45%, #37393c 0%, #222427 52%, #141518 100%);
+}
+
+.archive-theme-light {
+  --arch-bg: #efe6d5;
+  --arch-surface: #f5ede0;
+  --arch-surface-2: #e7dcc7;
+  --arch-surface-3: #ded0b6;
+  --arch-surface-hover: #d2c1a3;
+  --arch-nav: rgba(244, 236, 222, 0.96);
+  --arch-border: rgba(45, 30, 20, 0.16);
+  --arch-border-strong: rgba(45, 30, 20, 0.30);
+  --arch-text: #1f1612;
+  --arch-text-muted: #524035;
+  --arch-text-subtle: #745f51;
+  --arch-stage: radial-gradient(circle at 50% 45%, #dfd3bc 0%, #cec0a5 58%, #bfb092 100%);
 }

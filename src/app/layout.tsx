@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-import { CartProvider } from "@/context/CartContext";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { BagDrawer } from "@/components/site/BagDrawer";
+import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   style: ["normal", "italic"],
@@ -24,29 +25,12 @@ const inter = Inter({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Greyfiles — Immersive detective cases you can hold",
-    template: "%s — Greyfiles",
-  },
-  description:
-    "Physical detective cases with real documents, sealed evidence and hidden motives. Open the file, examine the evidence and uncover the truth. Made in India.",
-  openGraph: {
-    type: "website",
-    siteName: "Greyfiles",
-    title: "Greyfiles — Every secret leaves a trace.",
-    description:
-      "Physical detective cases with real documents, sealed evidence and hidden motives.",
-    images: [{ url: "/images/case-002-box.jpg", width: 1152, height: 864, alt: "A Greyfiles case box, opened" }],
-  },
-  twitter: { card: "summary_large_image" },
+  title: "Intelligence Archive · Greyfiles",
+  description: "Classified intelligence archive and detective case files.",
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#141414" },
-    { media: "(prefers-color-scheme: light)", color: "#f2ede3" },
-  ],
+  themeColor: "#121315",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,28 +44,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en-IN"
-      suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable} h-full`}
+      lang="en"
+      className={`${inter.variable} ${newsreader.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-full bg-obsidian font-sans text-ivory flex flex-col">
-        <noscript>
-          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
-        <ThemeProvider>
-          <CartProvider>
-            <SiteHeader />
-            <main id="main" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
-            <BagDrawer />
-          </CartProvider>
-        </ThemeProvider>
-      </body>
+      <body className="min-h-full bg-[#121315] text-[#e5e5e5] font-ui">{children}</body>
     </html>
   );
 }
