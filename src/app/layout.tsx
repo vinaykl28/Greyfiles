@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -17,12 +23,12 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Greyfiles",
-  description: "Detective case files you can hold. Made in India.",
+  title: "Intelligence Archive · Greyfiles",
+  description: "Classified intelligence archive and detective case files.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d0c0a",
+  themeColor: "#121315",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,8 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${plexMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-ink text-bone font-serif">{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${newsreader.variable} ${plexMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full bg-[#121315] text-[#e5e5e5] font-ui">{children}</body>
     </html>
   );
 }

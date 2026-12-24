@@ -1,5 +1,5 @@
-import { OpeningScene } from "@/components/OpeningScene";
+import { IntelligenceArchive } from "@/components/IntelligenceArchive";
 
 export default function Home() {
-  return <OpeningScene />;
+  return <IntelligenceArchive />;
 }
