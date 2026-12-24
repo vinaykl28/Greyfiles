@@ -3,7 +3,11 @@ import Link from "next/link";
 import { PRODUCTS } from "@/content/catalog";
 import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedInvestigationSection } from "@/components/home/FeaturedInvestigationSection";
-import { TrustSection } from "@/components/home/Sections";
+import { InteractiveLabSection } from "@/components/home/InteractiveLabSection";
+import { UnboxSection } from "@/components/home/UnboxSection";
+import { ClassifiedArchiveSection } from "@/components/home/ClassifiedArchiveSection";
+import { TonightsInvestigationSection } from "@/components/home/TonightsInvestigationSection";
+import { MiniInvestigationSection, TrustSection } from "@/components/home/Sections";
 import { Container, SectionIntro } from "@/components/site/Layout";
 import { CaseCard } from "@/components/site/CaseCard";
 
@@ -39,43 +43,39 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Interactive Evidence Desk: UV Blacklight, CCTV Scrubber, 13 Brass Lamps */}
+      <InteractiveLabSection />
+
+      {/* Interactive Box Hotspots */}
+      <UnboxSection />
+
+      {/* Key-Unlocked Classified Archive */}
+      <ClassifiedArchiveSection />
+
+      {/* Featured Investigation */}
       <FeaturedInvestigationSection />
 
-      {/* Dedicated Experience Gateways */}
-      <section aria-label="Interactive experiences" className="border-t border-hairline py-24 sm:py-28">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="flex flex-col justify-between border border-hairline bg-obsidian-2 p-8 sm:p-12">
-              <div>
-                <p className="eyebrow">Personalized Discovery</p>
-                <h2 className="display mt-5 text-4xl sm:text-5xl">Find My Case</h2>
-                <p className="body-lg mt-4 max-w-md text-[15px]">
-                  Answer five short questions on company, atmosphere, and instinct. We will
-                  match your table with the right investigation.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Link href="/find-my-case" className="btn btn-buy">
-                  Start assessment
-                </Link>
-              </div>
-            </div>
+      {/* Occasion-Based Interactive Discovery */}
+      <TonightsInvestigationSection />
 
-            <div className="flex flex-col justify-between border border-hairline bg-obsidian-2 p-8 sm:p-12">
-              <div>
-                <p className="eyebrow">60-Second Challenge</p>
-                <h2 className="display mt-5 text-4xl sm:text-5xl">The Daily File</h2>
-                <p className="body-lg mt-4 max-w-md text-[15px]">
-                  Examine three exhibits from a locked depot gate and test your instincts
-                  before opening a full case. No sign-up required.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Link href="/daily-file" className="btn btn-ghost">
-                  Open File 000
-                </Link>
-              </div>
+      {/* 60-Second Daily File */}
+      <MiniInvestigationSection />
+
+      {/* Find My Case Invitation */}
+      <section aria-label="Find My Case" className="border-t border-hairline py-24 sm:py-28">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-8 border border-hairline bg-obsidian-2 p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="max-w-xl">
+              <p className="eyebrow">Personalized Case Discovery</p>
+              <h2 className="display mt-4 text-4xl sm:text-5xl">Not sure where to begin?</h2>
+              <p className="body-lg mt-4 text-[15px]">
+                Answer five short questions on company, atmosphere, and instinct. We will
+                match your table with the right investigation.
+              </p>
             </div>
+            <Link href="/find-my-case" className="btn btn-buy shrink-0">
+              Take Find My Case
+            </Link>
           </div>
         </Container>
       </section>
